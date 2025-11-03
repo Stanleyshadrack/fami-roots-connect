@@ -34,7 +34,7 @@ export default function Auth() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
-  // Redirect if already logged in
+
   useEffect(() => {
     if (user) {
       navigate("/dashboard");

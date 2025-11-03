@@ -33,7 +33,7 @@ const projects = [
     current: 8900,
     contributors: 28,
     description: "Preserving our family history and stories"
-  },
+  }
 ];
 
 const topContributors = [
@@ -41,12 +41,19 @@ const topContributors = [
   { name: "Maria Rodriguez", amount: 4200, rank: 2 },
   { name: "David Chen", amount: 3800, rank: 3 },
   { name: "Sarah Johnson", amount: 3500, rank: 4 },
-  { name: "Michael Brown", amount: 3200, rank: 5 },
+  { name: "Michael Brown", amount: 3200, rank: 5 }
+];
+
+const contributions = [
+  { id: 1, name: "James Anderson", project: "Educational Scholarship Fund", amount: 500, date: "2025-01-15" },
+  { id: 2, name: "Maria Rodriguez", project: "Emergency Relief Fund", amount: 350, date: "2025-01-12" },
+  { id: 3, name: "David Chen", project: "Family Community Center", amount: 800, date: "2025-01-10" },
+  { id: 4, name: "Sarah Johnson", project: "Heritage Documentation Project", amount: 200, date: "2025-01-08" }
 ];
 
 export default function Contributions() {
   const { canAdd } = usePermissions();
-  
+
   return (
     <Layout>
       <div className="space-y-8 animate-in fade-in duration-500">
@@ -61,10 +68,11 @@ export default function Contributions() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <h2 className="text-2xl font-bold text-foreground">Active Projects</h2>
+
             {projects.map((project, index) => {
               const percentage = (project.current / project.goal) * 100;
               const isComplete = percentage >= 100;
-              
+
               return (
                 <Card key={index} className="border-border/50 overflow-hidden">
                   <CardHeader>
@@ -98,6 +106,39 @@ export default function Contributions() {
                 </Card>
               );
             })}
+
+            {/* ✅ Recent Contributions Table */}
+            <Card className="border-border/50 mt-6">
+              <CardHeader>
+                <CardTitle>Recent Contributions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full text-sm">
+                    <thead className="border-b bg-muted/30">
+                      <tr>
+                        <th className="p-2 text-left">Contributor</th>
+                        <th className="p-2 text-left">Project</th>
+                        <th className="p-2 text-right">Amount</th>
+                        <th className="p-2 text-right">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {contributions.map((c) => (
+                        <tr key={c.id} className="border-b hover:bg-muted/20">
+                          <td className="p-2">{c.name}</td>
+                          <td className="p-2">{c.project}</td>
+                          <td className="p-2 text-right text-accent font-medium">
+                            ${c.amount.toLocaleString()}
+                          </td>
+                          <td className="p-2 text-right">{c.date}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           <div className="space-y-6">
